@@ -1,0 +1,6 @@
+crypto_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "C:/Abhijeet/Projects/Crypto Pipeline/data/crypto.duckdb"

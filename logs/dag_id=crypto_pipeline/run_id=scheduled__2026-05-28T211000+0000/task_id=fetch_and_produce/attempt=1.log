@@ -1,0 +1,36 @@
+[2026-05-28T21:15:00.384+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-05-28T21:15:00.406+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: crypto_pipeline.fetch_and_produce scheduled__2026-05-28T21:10:00+00:00 [queued]>
+[2026-05-28T21:15:00.416+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: crypto_pipeline.fetch_and_produce scheduled__2026-05-28T21:10:00+00:00 [queued]>
+[2026-05-28T21:15:00.416+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-05-28T21:15:00.423+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): fetch_and_produce> on 2026-05-28 21:10:00+00:00
+[2026-05-28T21:15:00.428+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=11026) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-05-28T21:15:00.428+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'crypto_pipeline', 'fetch_and_produce', 'scheduled__2026-05-28T21:10:00+00:00', '--job-id', '130', '--raw', '--subdir', 'DAGS_FOLDER/crypto_pipeline_dag.py', '--cfg-path', '/tmp/tmpuxgsl9bc']
+[2026-05-28T21:15:00.431+0000] {standard_task_runner.py:63} INFO - Started process 11046 to run task
+[2026-05-28T21:15:00.436+0000] {standard_task_runner.py:91} INFO - Job 130: Subtask fetch_and_produce
+[2026-05-28T21:15:00.496+0000] {task_command.py:426} INFO - Running <TaskInstance: crypto_pipeline.fetch_and_produce scheduled__2026-05-28T21:10:00+00:00 [running]> on host f9d57c8ffb08
+[2026-05-28T21:15:00.546+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='abhijeet' AIRFLOW_CTX_DAG_ID='crypto_pipeline' AIRFLOW_CTX_TASK_ID='fetch_and_produce' AIRFLOW_CTX_EXECUTION_DATE='2026-05-28T21:10:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-28T21:10:00+00:00'
+[2026-05-28T21:15:00.547+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-05-28T21:15:00.691+0000] {conn.py:400} INFO - <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=kafka:29092 <connecting> [IPv4 ('172.18.0.4', 29092)]>: connecting to kafka:29092 [('172.18.0.4', 29092) IPv4]
+[2026-05-28T21:15:00.694+0000] {conn.py:622} INFO - <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=kafka:29092 <checking_api_versions_recv> [IPv4 ('172.18.0.4', 29092)]>: Broker version identified as 2.6
+[2026-05-28T21:15:00.695+0000] {conn.py:461} INFO - <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=kafka:29092 <connected> [IPv4 ('172.18.0.4', 29092)]>: Connection complete.
+[2026-05-28T21:15:00.800+0000] {conn.py:400} INFO - <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=kafka:29092 <connecting> [IPv4 ('172.18.0.4', 29092)]>: connecting to kafka:29092 [('172.18.0.4', 29092) IPv4]
+[2026-05-28T21:15:00.806+0000] {conn.py:461} INFO - <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=kafka:29092 <connected> [IPv4 ('172.18.0.4', 29092)]>: Connection complete.
+[2026-05-28T21:15:00.812+0000] {conn.py:951} INFO - <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=kafka:29092 <connected> [IPv4 ('172.18.0.4', 29092)]>: Closing connection. 
+[2026-05-28T21:15:00.815+0000] {logging_mixin.py:188} INFO - Produced: avalanche-2 @ $8.95
+[2026-05-28T21:15:00.817+0000] {logging_mixin.py:188} INFO - Produced: binancecoin @ $641.27
+[2026-05-28T21:15:00.818+0000] {logging_mixin.py:188} INFO - Produced: bitcoin @ $73572
+[2026-05-28T21:15:00.819+0000] {logging_mixin.py:188} INFO - Produced: cardano @ $0.235371
+[2026-05-28T21:15:00.820+0000] {logging_mixin.py:188} INFO - Produced: chainlink @ $9.02
+[2026-05-28T21:15:00.821+0000] {logging_mixin.py:188} INFO - Produced: dogecoin @ $0.100039
+[2026-05-28T21:15:00.823+0000] {logging_mixin.py:188} INFO - Produced: ethereum @ $2016.46
+[2026-05-28T21:15:00.824+0000] {logging_mixin.py:188} INFO - Produced: polkadot @ $1.22
+[2026-05-28T21:15:00.825+0000] {logging_mixin.py:188} INFO - Produced: ripple @ $1.32
+[2026-05-28T21:15:00.826+0000] {logging_mixin.py:188} INFO - Produced: solana @ $82.39
+[2026-05-28T21:15:00.829+0000] {kafka.py:633} INFO - <KafkaProducer client_id=kafka-python-producer-1 transactional_id=None>: Closing the Kafka producer with 9223372036.0 secs timeout.
+[2026-05-28T21:15:00.830+0000] {conn.py:951} INFO - <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=kafka:29092 <connected> [IPv4 ('172.18.0.4', 29092)]>: Closing connection. 
+[2026-05-28T21:15:00.832+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-05-28T21:15:00.833+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-05-28T21:15:00.839+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=crypto_pipeline, task_id=fetch_and_produce, run_id=scheduled__2026-05-28T21:10:00+00:00, execution_date=20260528T211000, start_date=20260528T211500, end_date=20260528T211500
+[2026-05-28T21:15:00.855+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-05-28T21:15:00.869+0000] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-28T21:15:00.875+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

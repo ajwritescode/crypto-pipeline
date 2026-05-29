@@ -1,0 +1,43 @@
+[2026-05-29T02:40:23.071+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-05-29T02:40:23.112+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: crypto_pipeline.run_dbt_models scheduled__2026-05-28T23:45:00+00:00 [queued]>
+[2026-05-29T02:40:23.121+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: crypto_pipeline.run_dbt_models scheduled__2026-05-28T23:45:00+00:00 [queued]>
+[2026-05-29T02:40:23.121+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-05-29T02:40:23.135+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): run_dbt_models> on 2026-05-28 23:45:00+00:00
+[2026-05-29T02:40:23.147+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=21846) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-05-29T02:40:23.146+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'crypto_pipeline', 'run_dbt_models', 'scheduled__2026-05-28T23:45:00+00:00', '--job-id', '260', '--raw', '--subdir', 'DAGS_FOLDER/crypto_pipeline_dag.py', '--cfg-path', '/tmp/tmpanw3fz7c']
+[2026-05-29T02:40:23.150+0000] {standard_task_runner.py:63} INFO - Started process 21929 to run task
+[2026-05-29T02:40:23.150+0000] {standard_task_runner.py:91} INFO - Job 260: Subtask run_dbt_models
+[2026-05-29T02:40:23.238+0000] {task_command.py:426} INFO - Running <TaskInstance: crypto_pipeline.run_dbt_models scheduled__2026-05-28T23:45:00+00:00 [running]> on host f9d57c8ffb08
+[2026-05-29T02:40:23.334+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='abhijeet' AIRFLOW_CTX_DAG_ID='crypto_pipeline' AIRFLOW_CTX_TASK_ID='run_dbt_models' AIRFLOW_CTX_EXECUTION_DATE='2026-05-28T23:45:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-28T23:45:00+00:00'
+[2026-05-29T02:40:23.337+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-05-29T02:40:26.251+0000] {logging_mixin.py:188} INFO - 02:40:25  Running with dbt=1.11.11
+02:40:25  Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /opt/***/dbt_project/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+[2026-05-29T02:40:26.252+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-05-29T02:40:26.253+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/crypto_pipeline_dag.py", line 109, in run_dbt
+    raise Exception("dbt run failed")
+Exception: dbt run failed
+[2026-05-29T02:40:26.266+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=crypto_pipeline, task_id=run_dbt_models, run_id=scheduled__2026-05-28T23:45:00+00:00, execution_date=20260528T234500, start_date=20260529T024023, end_date=20260529T024026
+[2026-05-29T02:40:26.278+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 260 for task run_dbt_models (dbt run failed; 21929)
+[2026-05-29T02:40:26.303+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-05-29T02:40:26.318+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-29T02:40:26.320+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

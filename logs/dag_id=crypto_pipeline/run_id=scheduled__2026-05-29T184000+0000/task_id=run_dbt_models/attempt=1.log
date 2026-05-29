@@ -1,0 +1,36 @@
+[2026-05-29T18:45:12.805+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-05-29T18:45:12.831+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: crypto_pipeline.run_dbt_models scheduled__2026-05-29T18:40:00+00:00 [queued]>
+[2026-05-29T18:45:12.838+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: crypto_pipeline.run_dbt_models scheduled__2026-05-29T18:40:00+00:00 [queued]>
+[2026-05-29T18:45:12.839+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-05-29T18:45:12.847+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): run_dbt_models> on 2026-05-29 18:40:00+00:00
+[2026-05-29T18:45:12.852+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'crypto_pipeline', 'run_dbt_models', 'scheduled__2026-05-29T18:40:00+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/crypto_pipeline_dag.py', '--cfg-path', '/tmp/tmpm02xwl5e']
+[2026-05-29T18:45:12.852+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=1282) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-05-29T18:45:12.853+0000] {standard_task_runner.py:91} INFO - Job 13: Subtask run_dbt_models
+[2026-05-29T18:45:12.854+0000] {standard_task_runner.py:63} INFO - Started process 1302 to run task
+[2026-05-29T18:45:12.909+0000] {task_command.py:426} INFO - Running <TaskInstance: crypto_pipeline.run_dbt_models scheduled__2026-05-29T18:40:00+00:00 [running]> on host 174ab0120265
+[2026-05-29T18:45:12.963+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='abhijeet' AIRFLOW_CTX_DAG_ID='crypto_pipeline' AIRFLOW_CTX_TASK_ID='run_dbt_models' AIRFLOW_CTX_EXECUTION_DATE='2026-05-29T18:40:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-29T18:40:00+00:00'
+[2026-05-29T18:45:12.964+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-05-29T18:45:17.057+0000] {logging_mixin.py:188} INFO - 18:45:15  Running with dbt=1.11.11
+18:45:15  Registered adapter: duckdb=1.10.1
+18:45:16  Found 3 models, 485 macros
+18:45:16  
+18:45:16  Concurrency: 1 threads (target='dev')
+18:45:16  
+18:45:16  1 of 3 START sql view model main.stg_prices .................................... [RUN]
+18:45:16  1 of 3 OK created sql view model main.stg_prices ............................... [OK in 0.08s]
+18:45:16  2 of 3 START sql table model main.price_summary ................................ [RUN]
+18:45:16  2 of 3 OK created sql table model main.price_summary ........................... [OK in 0.08s]
+18:45:16  3 of 3 START sql table model main.volatility ................................... [RUN]
+18:45:16  3 of 3 OK created sql table model main.volatility .............................. [OK in 0.06s]
+18:45:16  
+18:45:16  Finished running 2 table models, 1 view model in 0 hours 0 minutes and 0.38 seconds (0.38s).
+18:45:16  
+18:45:16  Completed successfully
+18:45:16  
+18:45:16  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+[2026-05-29T18:45:17.058+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-05-29T18:45:17.058+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-05-29T18:45:17.064+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=crypto_pipeline, task_id=run_dbt_models, run_id=scheduled__2026-05-29T18:40:00+00:00, execution_date=20260529T184000, start_date=20260529T184512, end_date=20260529T184517
+[2026-05-29T18:45:17.083+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-05-29T18:45:17.093+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-29T18:45:17.096+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

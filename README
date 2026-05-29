@@ -1,0 +1,199 @@
+# Crypto Market Data Pipeline
+
+A production-style data engineering pipeline that ingests live cryptocurrency market data, streams it through Apache Kafka, stores and transforms it with DuckDB and dbt, orchestrates the workflow with Apache Airflow, and visualizes it in a Streamlit dashboard.
+
+---
+
+## Architecture
+┌─────────────────┐     ┌───────────────┐     ┌─────────────────┐
+│   CoinGecko API │────▶│ Apache Kafka  │────▶│     DuckDB      │
+│  (10 coins,     │     │  (Streaming   │     │  (Raw Storage   │
+│   every 5 min)  │     │   Broker)     │     │   Layer)        │
+└─────────────────┘     └───────────────┘     └────────┬────────┘
+│
+▼
+┌─────────────────┐     ┌───────────────┐     ┌─────────────────┐
+│   Streamlit     │◀────│      dbt      │◀────│   DuckDB        │
+│   Dashboard     │     │ (Transforms + │     │  (Analytical    │
+│   (Live UI)     │     │  Data Models) │     │   Marts)        │
+└─────────────────┘     └───────────────┘     └─────────────────┘
+▲
+┌────────┴────────┐
+│ Apache Airflow  │
+│ (Orchestration, │
+│  every 5 min)   │
+└─────────────────┘
+
+---
+
+## Tech Stack
+
+| Tool | Role |
+|---|---|
+| Python | Ingestion, Kafka producer/consumer |
+| Apache Kafka | Real-time message streaming |
+| DuckDB | Local analytical data warehouse |
+| dbt | Data transformation and modeling |
+| Apache Airflow | Pipeline orchestration and scheduling |
+| Docker | Containerized infrastructure |
+| Streamlit + Plotly | Interactive dashboard |
+
+---
+
+## Pipeline Flow
+
+1. **Ingest** — Python producer fetches live prices for 10 cryptocurrencies from the CoinGecko API every 5 minutes and publishes each coin as a JSON message to a Kafka topic
+2. **Stream** — Kafka brokers the messages reliably between the producer and consumer
+3. **Store** — Python consumer reads from Kafka and writes raw records into a DuckDB table
+4. **Transform** — dbt models clean and aggregate the raw data into two analytical marts:
+   - `price_summary` — latest price, market cap, volume, and trend per coin
+   - `volatility` — min, max, average, and standard deviation of price per coin
+5. **Orchestrate** — Airflow DAG schedules and runs the full pipeline every 5 minutes with retry logic
+6. **Visualize** — Streamlit dashboard displays live metrics, charts, and a price-over-time explorer
+
+---
+
+## Dashboard Features
+
+- Live price metrics for top 5 coins by market cap
+- 24h price change bar chart (color-coded green/red)
+- Market cap leaderboard
+- Volatility comparison across all coins
+- Price-over-time line chart with coin selector
+- Full price summary table
+- Auto-refreshes every 60 seconds
+
+---
+
+## Project Structure
+crypto-pipeline/
+├── docker-compose.yml          # Kafka, Zookeeper, Postgres, Airflow
+├── ingestion/
+│   ├── producer.py             # Fetches from CoinGecko, publishes to Kafka
+│   └── consumer.py             # Reads from Kafka, writes to DuckDB
+├── dbt_project/
+│   ├── dbt_project.yml
+│   ├── profiles.yml
+│   └── models/
+│       ├── staging/
+│       │   └── stg_prices.sql  # Cleaned view over raw_prices
+│       └── marts/
+│           ├── price_summary.sql   # Latest price + trend per coin
+│           └── volatility.sql      # Price stats per coin
+├── airflow/
+│   └── dags/
+│       └── crypto_pipeline_dag.py  # Orchestrates full pipeline
+├── dashboard/
+│   └── app.py                  # Streamlit dashboard
+└── requirements.txt
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Python 3.11+
+- Docker Desktop
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/YOUR_USERNAME/crypto-pipeline.git
+cd crypto-pipeline
+```
+
+### 2. Create virtual environment
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate       # Windows
+source .venv/bin/activate    # Mac/Linux
+pip install -r requirements.txt
+```
+
+### 3. Start infrastructure
+
+```bash
+docker-compose up -d
+```
+
+### 4. Install dependencies in Airflow containers
+
+```bash
+docker exec -it --user root airflow-webserver pip install kafka-python duckdb requests dbt-duckdb
+docker exec -it --user root airflow-scheduler pip install kafka-python duckdb requests dbt-duckdb
+```
+
+### 5. Enable the DAG
+
+Go to **http://localhost:8080** (user: `admin`, password: `admin`), find `crypto_pipeline` and toggle it on.
+
+### 6. Run the dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Open **http://localhost:8501**
+
+---
+
+## Data Models
+
+### `stg_prices` (view)
+Cleaned staging layer over the raw Kafka-ingested data. Filters out null prices.
+
+### `price_summary` (table)
+Latest snapshot per coin with trend classification.
+
+| Column | Description |
+|---|---|
+| coin_id | Coin identifier |
+| timestamp | Latest ingestion time |
+| price_usd | Current price in USD |
+| market_cap_usd | Market capitalization |
+| volume_24h_usd | 24-hour trading volume |
+| price_change_24h_pct | 24-hour price change % |
+| trend | `up`, `down`, or `flat` |
+
+### `volatility` (table)
+Aggregated price statistics across all ingested snapshots.
+
+| Column | Description |
+|---|---|
+| coin_id | Coin identifier |
+| num_observations | Number of data points collected |
+| price_min | Minimum observed price |
+| price_max | Maximum observed price |
+| price_avg | Average price |
+| price_stddev | Standard deviation of price |
+| price_range | Max minus min price |
+| avg_24h_change_pct | Average 24h change % |
+
+---
+
+## Key Engineering Decisions
+
+- **Kafka over direct DB writes** — decouples ingestion from storage, enabling the pipeline to scale to multiple consumers or real-time analytics without changing the producer
+- **DuckDB over PostgreSQL** — zero-infrastructure OLAP warehouse ideal for analytical queries on time-series data; runs entirely in-process
+- **dbt for transformations** — version-controlled, testable SQL models with clear staging/mart separation following the medallion architecture pattern
+- **Airflow for orchestration** — production-grade scheduling with retry logic, task dependency management, and full observability via the UI
+- **Docker for infrastructure** — entire stack (Kafka, Zookeeper, Airflow, Postgres) runs locally with a single `docker-compose up`
+
+---
+
+## Future Improvements
+
+- Add dbt tests for data quality (not null, accepted values, uniqueness)
+- Persist historical data to S3 or GCS for long-term storage
+- Add more coins and support for multiple fiat currencies
+- Implement alerting in Airflow for pipeline failures
+- Deploy dashboard to Streamlit Cloud
+
+---
+
+## Author
+
+Abhijeet Dhamdhere  
+MS Computer Science, Stevens Institute of Technology  
+[LinkedIn] (https://www.linkedin.com/in/abhijeetdhamdhere/) | [GitHub](https://github.com/ajwritescode)
